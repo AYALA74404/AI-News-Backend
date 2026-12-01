@@ -43,5 +43,48 @@ namespace WebApplication1.Controllers
             contacts.Add(newContact);
             return Ok(newContact);
         }
+
+        [HttpPut("UpdateContact/{personId}")]
+        public ActionResult<Person> UpdateContact(string personId, Person updatedContact)
+        {
+            List<Person> contacts = ContactsData.GetContacts();
+
+            Person contact = contacts.FirstOrDefault(c => c.PersonId == personId);
+
+            if (contact == null)
+            {
+                return NotFound("Contact not found.");
+            }
+
+            if (string.IsNullOrWhiteSpace(updatedContact.FirstName) ||
+                string.IsNullOrWhiteSpace(updatedContact.Email))
+            {
+                return BadRequest("The fields FirstName and Email are required.");
+            }
+
+            contact.FirstName = updatedContact.FirstName;
+            contact.LasttName = updatedContact.LasttName;
+            contact.Phone = updatedContact.Phone;
+            contact.Email = updatedContact.Email;
+            contact.State = updatedContact.State;
+
+            return Ok(contact);
+        }
+        [HttpDelete("DeleteContact/{personId}")]
+        public ActionResult DeleteContact(string personId)
+        {
+            List<Person> contacts = ContactsData.GetContacts();
+
+            Person contact = contacts.FirstOrDefault(c => c.PersonId == personId);
+
+            if (contact == null)
+            {
+                return NotFound("Contact not found.");
+            }
+
+            contacts.Remove(contact);
+
+            return Ok("Contact deleted successfully.");
+        }
     }
 }
