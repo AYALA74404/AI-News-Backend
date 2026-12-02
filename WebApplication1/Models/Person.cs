@@ -10,6 +10,9 @@ namespace WebApplication1.Models
     }
     public class Person
     {
+        public Person()
+        {
+        }
         public Person(string personId, string firstName, string lasttName, string phone, string email, Status state)
         {
             PersonId = personId;
@@ -19,7 +22,11 @@ namespace WebApplication1.Models
             Email = email;
             State = state;
         }
-
+        public Person(string firstName , string email)
+        {
+            FirstName = firstName;
+            Email = email;
+        }
         public string PersonId { get; set; } = string.Empty;
         [Required(ErrorMessage = "First name is required")]
         public string FirstName { get; set; } = string.Empty;
